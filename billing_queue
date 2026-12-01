@@ -1,0 +1,60 @@
+print("< Grocery Billing Queue >")
+
+customers_served = 0
+total_sales = 0
+low_price_items = 0
+medium_price_items = 0
+high_price_items = 0
+
+serving = "yes"
+
+while serving == "yes":
+  name = input("\nEnter customer name: ")
+  print("Hello", name, end="!")
+  num_items = int(input(" How many items are you buying: "))
+  if num_items <= 0:
+    print("\nInvalid input. Please try again.")
+    continue
+  customer_total = 0
+  item_number = 1
+  print("\nBilling items for", name, end=":")
+
+  while item_number <= num_items:
+    item_name = input("\nEnter item name: ")
+    price = float(input("Enter item price($): "))
+    quantity = int(input("Enter item quantity: "))
+    item_total = price * quantity
+    customer_total = customer_total + item_total
+    print("")
+    print(item_name + ":", quantity, "x", int(price), "=", int(item_total))
+    if price < 50:
+      low_price_items += quantity
+    elif price <= 100:
+      medium_price_items += quantity
+    else:
+      high_price_items += quantity
+    item_number += 1
+  print("\nTotal bill for ", name, ": $", customer_total)
+  print("Billing complete!")
+
+  customers_served += 1
+  total_sales += customer_total
+
+  serving = input("\nNext customer(yes/no): ")
+
+  print("\n=== Grocery Category Report ===")
+
+print("   Low price items:", low_price_items, "*" * low_price_items)
+print("   Medium price items:", medium_price_items, "*" * medium_price_items)
+print("   High price items:", high_price_items, "*" * high_price_items)
+
+print("\nCustomers served:", customers_served)
+print("Total sales: $", int(total_sales))
+
+print("Grocery billing closed. Goodbye!")
+
+    
+    
+  
+  
+
